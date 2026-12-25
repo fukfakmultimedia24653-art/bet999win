@@ -1,0 +1,21 @@
+Bet999win — Public Launch Checklist
+
+এই ZIP-এ Public SEO এবং registration প্রস্তুতি যোগ করা হয়েছে। এটি নিজে থেকে Netlify-তে deploy করে না এবং Google-এ তাৎক্ষণিক ranking নিশ্চিত করে না।
+
+১) Netlify-তে ZIP extract করে সব ফাইল site deploy করুন (পুরোনো ফাইল replace করুন)।
+২) Supabase SQL Editor-এ supabase-member-registration-migration.sql চালান। আগে backup নিন।
+৩) Supabase Authentication > URL Configuration-এ Site URL দিন:
+   https://bejewelled-dolphin-1e9311.netlify.app
+   Redirect URLs-এ একই domain-এর প্রয়োজনীয় URL যোগ করুন।
+৪) তাৎক্ষণিক Registration চাইলে Authentication > Providers > Email-এ Confirm email বন্ধ করুন। Email confirmation চালু রাখলে ইমেইল link দিয়ে confirm করতে হবে। Supabase default email rate limit এড়াতে custom SMTP configure করা উত্তম।
+৫) একটি নতুন test account খুলে username duplicate, invalid username, password < 6, profile save, logout/login পরীক্ষা করুন।
+৬) Admin account দিয়ে admin.html পরীক্ষা করুন; সাধারণ user দিয়ে admin.html খুললে access পাওয়া যাবে না।
+৭) Google Search Console-এ domain/property verify করে sitemap.xml submit করুন। Index হতে কয়েক দিন বা বেশি সময় লাগতে পারে; search result নিশ্চিত নয়।
+৮) Custom domain থাকলে index.html, sitemap.xml, robots.txt-এর Netlify URL-গুলো নিজের domain দিয়ে বদলান।
+
+সীমাবদ্ধতা:
+- Provider Game API নেই; সব গেম Coming Soon।
+- Live cricket score API নেই; কোনো score-কে live বলা হচ্ছে না।
+- Deposit, withdrawal, wallet, real-money betting, payment gateway সক্রিয় নয়।
+- বাস্তব আর্থিক/বেটিং ফিচার চালুর আগে provider approval, payment approval, আইনগত পর্যালোচনা এবং নিরাপত্তা পরীক্ষা আবশ্যক।
+- Supabase publishable key public frontend-এ থাকতে পারে; service_role/secret key কখনো ZIP বা browser-এ দেবেন না।

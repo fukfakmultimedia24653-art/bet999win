@@ -1,0 +1,30 @@
+Payment Gateway Integration Handoff — Bet999win
+=================================================
+
+বর্তমান অবস্থা: DISABLED / NOT CONNECTED
+
+এই ফাইলটি gateway vendor/API হাতে পাওয়ার পর integration শুরু করার checklist।
+এটি নিজে কোনো payment গ্রহণ করে না এবং কোনো payment API call করে না।
+
+Provider থেকে প্রয়োজন হবে:
+1. Merchant/Business approval ও production onboarding confirmation.
+2. API documentation (create payment, query status, refund/cancel if supported).
+3. Sandbox endpoint ও sandbox credentials.
+4. Production endpoint ও credentials (শুধু secure server environment-এ).
+5. Webhook/callback URL requirements.
+6. Webhook signature verification algorithm, signing secret/public key, timestamp rules.
+7. Idempotency rules, transaction status list, settlement/reporting process.
+8. Supported currency, fees, limits, refund/dispute procedure.
+
+Implementation requirements:
+- Browser থেকে সরাসরি secret-key API call নয়।
+- Server-side function/API route দিয়ে payment session তৈরি।
+- Server-side webhook signature যাচাই ছাড়া payment success নয়।
+- Provider-এর server-to-server status query দিয়ে callback cross-check।
+- Unique merchant reference + idempotency protection।
+- Duplicate webhook/payment event আটকানো।
+- Raw secrets/logs কখনো client-এ পাঠানো নয়।
+- Sandbox test: success, failure, pending, duplicate callback, forged callback, timeout, refund.
+- Live enable করার আগে legal/compliance approval ও provider written authorization।
+
+এই project-এর বর্তমান ZIP-এ কোনো money movement, wallet credit, betting balance বা wagering implementation নেই।

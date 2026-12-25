@@ -1,0 +1,26 @@
+Bet999win Member Account Setup
+
+সদস্য Registration:
+- Username: ৩-২৪ অক্ষর, শুধু English letters ও numbers, case-insensitive unique
+- Full Name
+- Email
+- Password: কমপক্ষে ৬ অক্ষর
+
+Login:
+- Username অথবা Email + Password
+- Username Login-এর জন্য Supabase Edge Function member-login deploy করতে হবে।
+- Forget Password Email link পাঠায়; reset-password.html-এ নতুন Password সেট হয়।
+
+Profile:
+- Username, Email, Full Name
+- Referral Code ও Referral Link
+- Deposit/Withdraw বাটন দেখানো আছে, কিন্তু Payment Provider/API সংযুক্ত না হওয়া পর্যন্ত লেনদেন বন্ধ।
+- Logout
+
+সেটআপের সম্পূর্ণ নির্দেশনা USERNAME-LOGIN-EDGE-FUNCTION-SETUP-BN.txt ফাইলে।
+SQL Editor-এ supabase-member-registration-migration.sql একবার চালান।
+
+Email Verification:
+- Email confirmation চালু থাকলে Registration-এর পর Customer-এর Email-এ confirmation link যাবে।
+- Customer link-এ ক্লিক করলে Email confirmed হবে; তারপর Login করতে পারবে।
+- নির্ভরযোগ্য delivery ও বেশি sending limit-এর জন্য Supabase Custom SMTP configure করা আবশ্যক।

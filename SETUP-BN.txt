@@ -1,0 +1,31 @@
+Bet999win Secure Public Build — বাংলা সেটআপ
+==============================================
+
+১) Netlify:
+- ZIP extract করুন।
+- ভেতরের সব ফাইল Netlify-তে deploy করুন।
+- Deploy status Published হওয়া পর্যন্ত অপেক্ষা করুন।
+
+২) Supabase:
+- `supabase-config.js`-এ Project URL ও publishable key যাচাই করুন।
+- আপনার বর্তমান Supabase project-এ profiles টেবিল ও role=admin সঠিক আছে কি না নিশ্চিত করুন।
+- `supabase-setup.sql`-এ থাকা RLS policy আগে চালানো হয়ে থাকলে অকারণে আবার চালাবেন না।
+- Secret/service_role key কখনো `supabase-config.js` বা public website-এ দেবেন না।
+
+৩) Admin:
+- Public Home-এ Admin link রাখা হয়নি।
+- অনুমোদিত Admin সরাসরি `/login.html` খুলে লগইন করবেন।
+- Admin Dashboard `/admin.html` role যাচাই না হওয়া পর্যন্ত লুকানো থাকবে।
+- সাধারণ user-এর role admin না হলে dashboard-এ প্রবেশ করতে পারবে না।
+- Admin logout button থাকবে।
+
+৪) Payment ও Game Provider:
+- এই ZIP-এ real-money payment, wallet, deposit/withdrawal বা wagering চালু নেই।
+- Payment Gateway API, webhook signature rules, sandbox details, merchant approval ও প্রয়োজনীয় আইনগত অনুমোদন না পাওয়া পর্যন্ত payment বন্ধ থাকবে।
+- API secret কখনো browser code-এ দেবেন না; server-side secret storage দরকার।
+- Provider API documentation না পাওয়া পর্যন্ত Game Provider integration বন্ধ থাকবে।
+
+৫) Live করার আগে:
+- Admin account-এ MFA চালু করুন।
+- Supabase RLS পরীক্ষা করুন।
+- Backup, privacy policy, terms, support contact, rate limits ও security review সম্পন্ন করুন।

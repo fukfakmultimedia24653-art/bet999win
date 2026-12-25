@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /login.html
+Sitemap: https://bejewelled-dolphin-1e9311.netlify.app/sitemap.xml

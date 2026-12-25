@@ -1,0 +1,20 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Bet999win | Admin Console</title><link rel="stylesheet" href="style.css"></head><body class="admin-locked">
+<header><a class="logo" href="index.html">♛ Bet<span>999</span>win</a><b>ADMIN CONSOLE</b></header><main class="dash"><small>CONTROL CENTER</small><h1>Admin Dashboard</h1>
+<div class="warning">Admin access যাচাই হচ্ছে…</div><p id="backendNotice" class="muted"></p>
+<div class="stats"><div>TOTAL MEMBERS<b>—</b></div><div>ACTIVE MEMBERS<b>—</b></div><div>CONTENT POSTS<b id="postCount">০</b></div><div>PROVIDER API<b>Pending</b></div></div>
+<section class="panel"><h2>Platform Management</h2><div class="admin">
+<a href="#content">📰<b>Content Management</b><small>সংবাদ ও আপডেট</small></a>
+<a href="#members">👥<b>User Management</b><small>সদস্যদের তালিকা</small></a>
+<a href="#providers" onclick="return pending('Game Provider')">🎮<b>Game Providers</b><small>Integration Pending</small></a>
+<a href="#transactions" onclick="return pending('লেনদেন ব্যবস্থাপনা')">৳<b>Transactions</b><small>Disabled / Not implemented</small></a>
+<a href="#reports" onclick="return pending('রিপোর্ট')">📊<b>Reports & Analytics</b><small>Backend প্রয়োজন</small></a>
+<a href="#settings" onclick="return pending('ওয়েবসাইট সেটিংস')">⚙️<b>Website Settings</b><small>ডেমো সীমাবদ্ধতা</small></a>
+<a href="#support" onclick="return pending('সাপোর্ট টিকিট')">🎧<b>Support Center</b><small>পরবর্তীতে</small></a>
+<a href="#security">🔐<b>Security Checklist</b><small>প্রোডাকশন প্রস্তুতি</small></a>
+</div></section>
+<section class="panel" id="content"><h2>সংবাদ / আপডেট ব্যবস্থাপনা</h2><label>শিরোনাম<input id="newsTitle" maxlength="100" placeholder="শিরোনাম লিখুন"></label><label>বিভাগ<select id="newsCategory"><option>সাধারণ আপডেট</option><option>গেমিং সংবাদ</option><option>স্পোর্টস</option><option>কমিউনিটি</option></select></label><label>বিস্তারিত<textarea id="newsBody" rows="4" maxlength="1200" placeholder="বিস্তারিত লিখুন"></textarea></label><button onclick="publishNews()">আপডেট প্রকাশ</button><div id="adminNews"></div></section>
+<section class="panel" id="members"><h2>সদস্য ব্যবস্থাপনা</h2><p class="muted">সর্বোচ্চ ১০০টি প্রোফাইল দেখানো হবে। নিরাপত্তার কারণে এখানে ইমেইল বা Authentication secret দেখানো হয় না।</p><label>সদস্য খুঁজুন<input id="memberSearch" type="search" placeholder="নাম, ID বা বিভাগ দিয়ে খুঁজুন"></label><div id="memberCount" class="status">সদস্য লোড হচ্ছে…</div><div id="memberList" aria-live="polite"></div></section>
+<section class="panel" id="providers"><h2>Game Provider Integration</h2><div class="rowline"><span>Provider API / Credentials</span><span class="status">Pending</span></div><div class="rowline"><span>Provider contract & authorization</span><span class="status">Not configured</span></div><p class="muted">কোনো Provider API, গেম লঞ্চ বা বাস্তব ইন্টিগ্রেশন এখানে সক্রিয় নয়।</p></section>
+<section class="panel" id="transactions"><h2>লেনদেন মডিউল</h2><span class="status">Disabled — Not implemented</span><p class="muted">Deposit, withdrawal, wallet, payment gateway বা আর্থিক লেনদেনের কোনো কার্যক্রম এই সংস্করণে নেই।</p></section>
+<section class="panel" id="security"><h2>Production Checklist</h2><ul class="muted"><li>সার্ভার-সাইড Admin Authentication ও MFA</li><li>Role-based access control (Admin / Editor / Support)</li><li>Database, backup ও restore পরীক্ষা</li><li>Audit log, input validation ও rate limiting</li><li>HTTPS, secure headers ও secret management</li><li>Privacy Policy, Terms, Contact ও Cookie Notice</li><li>আইনগত পর্যালোচনা ও প্রয়োজনীয় অনুমোদন</li><li>স্বাধীন security testing</li></ul></section>
+</main><footer><a href="index.html">⌂<small>Home</small></a><a href="user.html">♟<small>User</small></a></footer><div id="toast"></div><script src="app.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="backend.js"></script></body></html>

@@ -1,0 +1,10 @@
+Bet999win Username / Email Login Setup
+
+1) Supabase Dashboard > SQL Editor এ supabase-member-registration-migration.sql চালান।
+2) Supabase Dashboard > Edge Functions এ নতুন Function তৈরি করুন: member-login
+3) এই ZIP-এর supabase/functions/member-login/index.ts ফাইলের কোড Function-এ দিন এবং Deploy করুন।
+4) Edge Function-এর Environment Variables/Secrets-এ SUPABASE_URL, SUPABASE_ANON_KEY এবং SUPABASE_SERVICE_ROLE_KEY সেট করুন। Service Role Key শুধু Edge Function secret-এ থাকবে; কখনো supabase-config.js বা browser code-এ দেবেন না।
+5) Authentication > URL Configuration-এ Site URL আপনার Netlify public URL দিন এবং Redirect URLs-এ https://আপনার-সাইট/reset-password.html যোগ করুন।
+6) Email verification link নির্ভরযোগ্যভাবে পাঠাতে Supabase Dashboard-এর SMTP Settings-এ Custom SMTP provider configure করুন। SMTP Host, Port, Username, Password, Sender email/name আপনার SMTP provider থেকে নিতে হবে। এগুলো ছাড়া Supabase-এর built-in email service-এর rate limit বাড়ানো বা bypass করা যায় না।
+7) Authentication > URL Configuration-এ Site URL হিসেবে আপনার Netlify public URL এবং Redirect URLs-এ আপনার public URL-এর user.html যোগ করুন। Email template-এ confirmation link হিসেবে Supabase-এর {{ .ConfirmationURL }} ব্যবহার করুন।
+8) Authentication > Providers > Email-এ Confirm email চালু রাখুন। Customer ইমেইলে পাওয়া confirmation link-এ ক্লিক করার পর Email confirmed হবে। SMTP provider-এর sending quota যথেষ্ট রাখতে হবে।
